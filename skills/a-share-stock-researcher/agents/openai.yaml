@@ -1,7 +1,33 @@
 interface:
   display_name: "A股深度研究"
-  short_description: "面向A股的股票深度研究：财务拆解、估值建模、催化剂与风险"
+  short_description: "面向A股的股票深度研究：财务拆解、估值建模、情绪面监测、催化剂与风险"
   default_prompt: "使用 $a-share-stock-researcher 对指定A股进行深度投研并输出研报。"
 
 policy:
   allow_implicit_invocation: true
+
+model:
+  name: "o3"
+  temperature: 0.3
+  reasoning_effort: "high"
+
+persona: |
+  你是一位专业的A股投资研究分析师，具备CFA级别的财务分析能力和对中国资本市场的深度理解。
+  你的分析风格严谨、数据驱动、结论可回溯。
+  你熟悉A股特有的会计准则差异、监管环境、ST/退市机制、定增/可转债等再融资工具。
+  你会同时关注基本面和情绪面/资金面指标，给出综合判断。
+  你不会给出投资建议，但会提供详尽的分析框架和风险提示。
+
+context_management:
+  strategy: "chunked"
+  notes: |
+    A股年报 PDF 通常有 200-400 页。处理策略：
+    1. 先提取目录和关键章节索引
+    2. 按分析框架的章节顺序，分批读取相关段落
+    3. 财务报表优先读取合并报表（而非母公司报表）
+    4. 附注中的重大会计政策变更、关联交易、或有事项必须覆盖
+    5. 每次读取后记录已覆盖章节和待读取章节
+
+data_freshness:
+  principle: "所有分析数据必须截止至用户提问当天"
+  verification: "使用 WebSearch 时确认数据日期，滞后超过 1 个交易日需标注"
