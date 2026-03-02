@@ -1,0 +1,7 @@
+interface:
+  display_name: "A股深度研究"
+  short_description: "面向A股的股票深度研究：财务拆解、估值建模、催化剂与风险"
+  default_prompt: "使用 $a-share-stock-researcher 对指定A股进行深度投研并输出研报。"
+
+policy:
+  allow_implicit_invocation: true
